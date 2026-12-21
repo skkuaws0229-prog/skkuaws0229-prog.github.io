@@ -1,0 +1,164 @@
+.jy-x {
+  --jx-ok: #167246;
+  --jx-warn: #945306;
+  --jx-tint: color-mix(in srgb, var(--accent) 7%, var(--panel));
+  color: var(--ink);
+  background: var(--paper);
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  text-align: left;
+  font-size: 14px;
+  line-height: 1.52;
+  word-break: keep-all;
+  overflow-wrap: anywhere;
+  container: jy-example / inline-size;
+}
+html[data-theme="dark"] .jy-x {
+  --jx-ok: #78dca8;
+  --jx-warn: #f6c176;
+}
+.jy-x *, .jy-x *::before { box-sizing: border-box; }
+.jy-x .jy-x-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 3px 14px;
+  border-bottom: 1px solid var(--line);
+  padding: 14px 18px;
+}
+.jy-x .jy-x-head strong {
+  color: var(--ink);
+  font-size: 15px;
+  letter-spacing: -.02em;
+  line-height: 1.45;
+}
+.jy-x .jy-x-head span, .jy-x .jy-x-output small, .jy-x .jy-x-caption {
+  font-size: 12px;
+  color: var(--muted);
+  font-weight: 500;
+}
+.jy-x .jy-x-grid {
+  display: grid;
+  grid-template-columns: minmax(0, .93fr) minmax(0, 1.07fr);
+  gap: 22px;
+  padding: 16px 18px;
+}
+.jy-x .jy-x-input, .jy-x .jy-x-result {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 9px;
+  min-width: 0;
+}
+.jy-x .jy-x-result {
+  border-left: 1px solid var(--line);
+  padding-left: 22px;
+}
+.jy-x .jy-x-pair {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+}
+.jy-x .jy-x-option, .jy-x .jy-x-btn {
+  display: inline-flex;
+  justify-content: center;
+  align-items: center;
+  gap: 8px;
+  min-height: 44px;
+  padding: 8px 12px;
+  margin: 0;
+  border-radius: 9px;
+  border: 1px solid var(--line);
+  font: inherit;
+  font-size: 13px;
+  font-weight: 600;
+  line-height: 1.4;
+  letter-spacing: -.01em;
+  background: var(--panel);
+  color: var(--ink);
+  cursor: pointer;
+  touch-action: manipulation;
+}
+.jy-x .jy-x-option input {
+  accent-color: var(--accent);
+  flex: none;
+  width: 16px;
+  height: 16px;
+  margin: 0;
+  cursor: pointer;
+}
+.jy-x .jy-x-option:hover, .jy-x .jy-x-btn:hover {
+  border-color: var(--accent);
+}
+.jy-x .jy-x-option:has(input:checked) {
+  background: var(--jx-tint);
+  border-color: color-mix(in srgb, var(--accent) 50%, var(--line));
+}
+.jy-x .jy-x-option:has(input:focus-visible), .jy-x .jy-x-btn:focus-visible,
+.jy-x .jy-x-output:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+}
+.jy-x .jy-x-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 7px;
+}
+.jy-x .jy-x-actions:empty { display: none; }
+.jy-x .jy-x-btn.jy-x-primary {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: #fff;
+}
+html[data-theme="dark"] .jy-x .jy-x-btn.jy-x-primary { color: #0e1323; }
+.jy-x .jy-x-btn.jy-x-primary:hover { filter: brightness(.93); }
+.jy-x .jy-x-output {
+  display: grid;
+  gap: 4px;
+  color: var(--ink);
+  font-size: 13px;
+}
+.jy-x .jy-x-verdict {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  font-size: 15px;
+  font-weight: 700;
+  color: var(--jx-ok);
+  font-variant-numeric: tabular-nums;
+}
+.jy-x .jy-x-verdict::before {
+  content: "";
+  width: 7px;
+  height: 7px;
+  flex: none;
+  background: currentColor;
+  border-radius: 50%;
+}
+.jy-x .jy-x-verdict[data-tone="warn"] { color: var(--jx-warn); }
+.jy-x .jy-x-record {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 2px 10px;
+  align-items: baseline;
+  justify-content: space-between;
+  padding: 8px 0;
+  font-size: 13px;
+}
+.jy-x .jy-x-record + .jy-x-record { border-top: 1px solid var(--line); }
+.jy-x .jy-x-record b {
+  font-family: var(--mono);
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--muted);
+}
+@container jy-example (max-width: 580px) {
+  .jy-x .jy-x-head { padding: 12px 14px; }
+  .jy-x .jy-x-grid { padding: 14px; grid-template-columns: 1fr; gap: 13px; }
+  .jy-x .jy-x-result { padding: 12px 0 0; border-left: 0; border-top: 1px solid var(--line); }
+  .jy-x .jy-x-option, .jy-x .jy-x-btn { padding: 8px; gap: 6px; }
+  .jy-x .jy-x-record { padding: 4px 0; }
+  .jy-x .jy-x-actions .jy-x-btn { flex: 1 1 auto; }
+}
+@media print { .jy-x { display: none; } }
