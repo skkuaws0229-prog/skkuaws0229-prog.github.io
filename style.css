@@ -198,6 +198,9 @@ footer a{white-space:nowrap;padding-block:.5rem}
 }
 @media(max-width:25rem){
  .tools>a{display:none}.actions .btn{font-size:.75rem}
+ [lang=en] .code{font-size:clamp(.72rem,3.8vw,.95rem)}
+ [lang=en] .brand{font-size:clamp(.8rem,4.05vw,1rem)}
+ [lang=en] .metrics button{flex-wrap:wrap;text-align:left}
  .actions .btn:last-child .ic,.pills .star{display:none}
  .pills a{font-size:.75rem;padding-inline:.39rem}
  .sectiontitle{letter-spacing:.05em}
